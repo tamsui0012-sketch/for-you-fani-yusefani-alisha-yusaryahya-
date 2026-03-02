@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        width: 90%;
+        max-width: 400px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        position: relative;
+        animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+        font-size: 26px;
+        color: #ff4f81;
+        margin-bottom: 15px;
+    }
+
+    p {
+        font-size: 16px;
+        color: #555;
+        margin-bottom: 20px;
+    }
+
+    button {
+        background: #ff4f81;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ff2e6a;
+        transform: scale(1.05);
+    }
+
+    .hidden-message {
+        margin-top: 20px;
+        font-size: 15px;
+        color: #444;
+        display: none;
+        animation: fadeIn 1s ease;
+    }
+
+    .heart {
+        position: absolute;
+        color: rgba(255, 79, 129, 0.4);
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes float {
+        0% {transform: translateY(100vh);}
+        100% {transform: translateY(-10vh);}
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Hai Kamu ❤️</h1>
+    <p>
+        Kamu itu kayak WiFi...  
+        Soalnya bikin hidup aku terkoneksi terus sama bahagia 😆💕
+    </p>
+    <button onclick="showMessage()">Klik Aku Dong 😳</button>
+    <div class="hidden-message" id="message">
+        Makasih ya udah hadir di hidup aku.  
+        Kamu itu paket lengkap: lucu, baik, ngeselin dikit tapi ngangenin banget 💖  
+        Semoga kita selalu bareng, ketawa bareng, dan bahagia bareng ✨  
+        Love you lebih dari diskon 90% 😜❤️
+    </div>
+</div>
+
+<script>
+function showMessage() {
+    document.getElementById("message").style.display = "block";
+}
+
+// efek hati jatuh
+for(let i = 0; i < 20; i++){
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤";
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
